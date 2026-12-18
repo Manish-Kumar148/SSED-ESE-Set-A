@@ -5,7 +5,7 @@
 | **Student Name** | Manish Kumar |
 | **University Roll No.** | 2400291520148 |
 | **Course / Exam** | SSED (AI316B) — End Semester Examination (Set A) |
-| **Repository** | `https://github.com/Manish-Kumar148/202401100300149_Manish_Kumar_SSED_ESE` |
+| **Forked Repository** | `https://github.com/Manish-Kumar148/SSED-ESE-Set-A` |
 | **Upstream Starter Repo** | `https://github.com/atindeRR/SSED-ESE-Set-A` |
 
 ---
@@ -57,11 +57,20 @@ Browser ──► Frontend (Nginx + React/Vite, NodePort 30080 / Ingress)
 
 ## Q1: Containerization & Kubernetes Deployment
 
-### 1. Build Docker Images
+### 1. Build Docker Images & Run with Docker Compose
 
 ```bash
 docker build -t manishkumar148/bookstore-backend:1.0 -t bookstore-backend:1.0 ./backend
 docker build -t manishkumar148/bookstore-frontend:1.0 -t bookstore-frontend:1.0 ./frontend
+docker compose up -d
+```
+
+Verify Docker containers (`db`, `backend`, `frontend`):
+
+```bash
+docker compose ps
+curl http://127.0.0.1:8080/api/books
+curl -X POST http://127.0.0.1:8080/api/orders -H "Content-Type: application/json" -d '{"bookIds":[1]}'
 ```
 
 Load into Minikube (or push to Docker Hub with `docker push`):
