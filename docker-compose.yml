@@ -14,7 +14,7 @@ services:
       retries: 10
 
   backend:
-    image: bookstore-backend:1.0
+    image: manish1289/bookstore-backend:1.0
     build:
       context: ./backend
     environment:
@@ -27,7 +27,7 @@ services:
         condition: service_healthy
 
   frontend:
-    image: bookstore-frontend:1.0
+    image: manish1289/bookstore-frontend:1.0
     build:
       context: ./frontend
     ports:

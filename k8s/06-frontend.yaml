@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: bookstore-frontend:1.0
+          image: manish1289/bookstore-frontend:1.0
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 80

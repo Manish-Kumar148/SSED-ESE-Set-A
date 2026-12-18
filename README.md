@@ -57,13 +57,18 @@ Browser ──► Frontend (Nginx + React/Vite, NodePort 30080 / Ingress)
 
 ## Q1: Containerization & Kubernetes Deployment
 
-### 1. Build Docker Images & Run with Docker Compose
+### 1. Build, Push & Run Docker Images
 
 ```bash
-docker build -t manishkumar148/bookstore-backend:1.0 -t bookstore-backend:1.0 ./backend
-docker build -t manishkumar148/bookstore-frontend:1.0 -t bookstore-frontend:1.0 ./frontend
+docker build -t manish1289/bookstore-backend:1.0 -t manish1289/bookstore-backend:latest ./backend
+docker build -t manish1289/bookstore-frontend:1.0 -t manish1289/bookstore-frontend:latest ./frontend
+docker push manish1289/bookstore-backend:1.0
+docker push manish1289/bookstore-frontend:1.0
 docker compose up -d
 ```
+
+- **Backend Registry:** `https://hub.docker.com/r/manish1289/bookstore-backend` (`manish1289/bookstore-backend:1.0`)
+- **Frontend Registry:** `https://hub.docker.com/r/manish1289/bookstore-frontend` (`manish1289/bookstore-frontend:1.0`)
 
 Verify Docker containers (`db`, `backend`, `frontend`):
 
@@ -73,11 +78,11 @@ curl http://127.0.0.1:8080/api/books
 curl -X POST http://127.0.0.1:8080/api/orders -H "Content-Type: application/json" -d '{"bookIds":[1]}'
 ```
 
-Load into Minikube (or push to Docker Hub with `docker push`):
+Load into Minikube (optional for local offline pulls):
 
 ```bash
-minikube image load bookstore-backend:1.0
-minikube image load bookstore-frontend:1.0
+minikube image load manish1289/bookstore-backend:1.0
+minikube image load manish1289/bookstore-frontend:1.0
 ```
 
 ### 2. Deploy to Kubernetes

@@ -28,7 +28,7 @@ spec:
             - until nc -z db.bookstore.svc.cluster.local 5432; do echo "Waiting for PostgreSQL..."; sleep 2; done
       containers:
         - name: backend
-          image: bookstore-backend:1.0
+          image: manish1289/bookstore-backend:1.0
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3000
